@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Live Product Search</title>
+  </head>
+  <body>
+    <h1>Product Search</h1>
+
+    <input type="text" id="searchInput" placeholder="Search products..." />
+
+    <ul id="productList">
+      <li>Laptop</li>
+      <li>Smartphone</li>
+      <li>Headphones</li>
+      <li>Keyboard</li>
+      <li>Mouse</li>
+      <li>Monitor</li>
+      <li>Printer</li>
+      <li>Smartwatch</li>
+      <li>Tablet</li>
+      <li>Speaker</li>
+    </ul>
+
+    <script>
+      const searchInput = document.getElementById("searchInput");
+      const productList = document.getElementById("productList");
+
+      const products = [
+        "Laptop",
+        "Smartphone",
+        "Headphones",
+        "Keyboard",
+        "Mouse",
+        "Monitor",
+        "Printer",
+        "Smartwatch",
+        "Tablet",
+        "Speaker",
+      ];
+
+      searchInput.addEventListener("input", function () {
+        const searchText = searchInput.value.toLowerCase();
+
+        productList.innerHTML = "";
+
+        const filteredProducts = products.filter(function (product) {
+          return product.toLowerCase().includes(searchText);
+        });
+
+        filteredProducts.forEach(function (product) {
+          const li = document.createElement("li");
+          li.textContent = product;
+          productList.appendChild(li);
+        });
+
+        if (filteredProducts.length === 0) {
+          productList.innerHTML = "<li>No products found</li>";
+        }
+      });
+    </script>
+  </body>
+</html>
