@@ -1,0 +1,21 @@
+<%- include("partials/header") %>
+
+<main class="container my-5">
+  <div class="row g-4 align-items-start">
+    <div class="col-12 col-md-6">
+      <img src="<%= product.image %>" alt="<%= product.name %>" class="img-fluid rounded product-detail-image" />
+    </div>
+    <div class="col-12 col-md-6">
+      <h1 class="product-detail-title"><%= product.name %></h1>
+      <p class="price product-detail-price">Rs. <%= product.price.toFixed(2) %></p>
+      <p><%= product.description %></p>
+      <p><strong>Category:</strong> <%= product.category %></p>
+      <p><strong>Status:</strong> <%= product.stock > 0 ? "In stock" : "Out of stock" %></p>
+      <label for="quantity" class="form-label"><strong>Quantity:</strong></label>
+      <input type="number" id="quantity" name="qty" value="1" min="1" class="form-control quantity-select" />
+      <button type="button" class="btn add-btn mt-3">Add to Cart</button>
+    </div>
+  </div>
+</main>
+
+<%- include("partials/footer") %>
