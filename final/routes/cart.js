@@ -13,9 +13,16 @@ router.get("/", async (req, res) => {
   const cart = req.session.cart || [];
   const products = await Product.find({ _id: { $in: cart.map((i) => i.productId) } });
 
+  // Drop items whose product was deleted from the database
+  const existing = cart.filter((i) => products.some((p) => p.id === i.productId));
+  if (existing.length < cart.length) {
+    req.session.cart = existing;
+    req.flash("error", "A product in your cart is no longer available and was removed");
+    return res.redirect("/cart");
+  }
+
   const items = cart
     .map((i) => ({ product: products.find((p) => p.id === i.productId), qty: i.qty }))
-    .filter((i) => i.product)
     .map((i) => ({ ...i, lineTotal: i.product.price * i.qty }));
 
   const subtotal = items.reduce((sum, i) => sum + i.lineTotal, 0);
@@ -55,6 +62,44 @@ router.post("/add/:id", async (req, res) => {
     req.flash("success", `${product.name} added to cart`);
   }
   goBack(req, res);
+});
+
+router.post("/update/:id", async (req, res) => {
+  const { id } = req.params;
+  const cart = req.session.cart || [];
+  const item = cart.find((i) => i.productId === id);
+  if (!item) return res.redirect("/cart");
+
+  const product = await Product.findById(id);
+  const qty = Number(req.body?.qty);
+
+  if (!product) {
+    req.session.cart = cart.filter((i) => i.productId !== id);
+    req.flash("error", "That product is no longer available and was removed");
+  } else if (!Number.isInteger(qty)) {
+    req.flash("error", "Quantity must be a whole number");
+  } else if (qty <= 0) {
+    req.session.cart = cart.filter((i) => i.productId !== id);
+    req.flash("success", `${product.name} removed from cart`);
+  } else if (qty > Math.min(Q, product.stock)) {
+    req.flash("error", `You can have at most ${Math.min(Q, product.stock)} of ${product.name} in your cart`);
+  } else {
+    item.qty = qty;
+    req.flash("success", `${product.name} quantity updated`);
+  }
+  res.redirect("/cart");
+});
+
+router.post("/remove/:id", (req, res) => {
+  req.session.cart = (req.session.cart || []).filter((i) => i.productId !== req.params.id);
+  req.flash("success", "Item removed from cart");
+  res.redirect("/cart");
+});
+
+router.post("/clear", (req, res) => {
+  req.session.cart = [];
+  req.flash("success", "Cart cleared");
+  res.redirect("/cart");
 });
 
 module.exports = router;

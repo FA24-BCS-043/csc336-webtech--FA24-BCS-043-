@@ -20,12 +20,23 @@
               <div class="col-8 col-md-9">
                 <h5><%= product.name %></h5>
                 <p class="price mb-2">Rs. <%= product.price.toFixed(2) %></p>
-                <p class="mb-2">Quantity: <%= qty %></p>
+                <div class="d-flex flex-wrap gap-2 mb-2">
+                  <form action="/cart/update/<%= product._id %>" method="POST" class="d-flex gap-2">
+                    <input type="number" name="qty" value="<%= qty %>" class="form-control quantity-select" aria-label="Quantity" required />
+                    <button type="submit" class="btn add-btn w-auto">Update</button>
+                  </form>
+                  <form action="/cart/remove/<%= product._id %>" method="POST">
+                    <button type="submit" class="btn btn-outline-danger">Remove</button>
+                  </form>
+                </div>
                 <p class="mb-0">Line total: <strong>Rs. <%= lineTotal.toFixed(2) %></strong></p>
               </div>
             </div>
           </div>
         <% }) %>
+        <form action="/cart/clear" method="POST">
+          <button type="submit" class="btn btn-outline-secondary">Clear cart</button>
+        </form>
       </div>
       <div class="col-12 col-lg-4">
         <div class="card p-4">
