@@ -6,12 +6,15 @@ const session = require("express-session");
 const flash = require("connect-flash");
 const shopRoutes = require("./routes/shop");
 const cartRoutes = require("./routes/cart");
+const setLocals = require("./middleware/locals");
+const requestLogger = require("./middleware/requestLogger");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
+app.use(requestLogger);
 app.use(express.static(path.join(__dirname, "public")));
 
 app.use(express.urlencoded({ extended: false }));
@@ -27,10 +30,8 @@ app.use(flash());
 
 // Defaults so the header can always render
 app.locals.flash = { success: [], error: [] };
-app.use((req, res, next) => {
-  res.locals.flash = { success: req.flash("success"), error: req.flash("error") };
-  next();
-});
+app.locals.cartCount = 0;
+app.use(setLocals);
 
 app.use("/", shopRoutes);
 app.use("/cart", cartRoutes);
