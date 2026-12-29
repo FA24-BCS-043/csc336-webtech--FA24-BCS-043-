@@ -1,17 +1,20 @@
 const express = require("express");
-const data = require("../data/products.json");
+const mongoose = require("mongoose");
+const Product = require("../models/Product");
 
 const router = express.Router();
-// Temporary data source until Task 3 reads from MongoDB
-const products = data.map((product, i) => ({ ...product, _id: i + 1 }));
 
-router.get("/", (req, res) => {
+router.get("/", async (req, res) => {
+  const products = await Product.find();
   res.render("index", { title: "Home", products });
 });
 
-router.get("/products/:id", (req, res) => {
-  const product = products.find((p) => String(p._id) === req.params.id);
-  if (!product) return res.status(404).send("Product not found");
+router.get("/products/:id", async (req, res) => {
+  const { id } = req.params;
+  const product = mongoose.isValidObjectId(id) ? await Product.findById(id) : null;
+  if (!product) {
+    return res.status(404).render("error", { title: "Not found", message: "Product not found" });
+  }
   res.render("product", { title: product.name, product });
 });
 

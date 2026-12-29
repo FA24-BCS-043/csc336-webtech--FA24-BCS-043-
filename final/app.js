@@ -13,6 +13,17 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", shopRoutes);
 
+// Unknown URLs
+app.use((req, res) => {
+  res.status(404).render("error", { title: "Not found", message: "Page not found" });
+});
+
+// Error handler: four parameters, registered last
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).render("error", { title: "Error", message: "Something went wrong" });
+});
+
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
