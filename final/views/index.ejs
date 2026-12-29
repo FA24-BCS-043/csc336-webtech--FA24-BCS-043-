@@ -32,7 +32,9 @@
                 <a href="/products/<%= product._id %>" class="text-decoration-none text-dark"><%= product.name %></a>
               </h5>
               <p class="price">Rs. <%= product.price.toFixed(2) %></p>
-              <button type="button" class="btn add-btn">Add to Cart</button>
+              <form action="/cart/add/<%= product._id %>" method="POST">
+                <button type="submit" class="btn add-btn">Add to Cart</button>
+              </form>
             </div>
           </div>
         </div>
