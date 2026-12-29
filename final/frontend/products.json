@@ -1,0 +1,66 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Headphones",
+    "price": 3499,
+    "image": "https://plus.unsplash.com/premium_photo-1679513691474-73102089c117?q=80&w=1113&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "category": "Audio",
+    "description": "Enjoy your favourite music with these wireless headphones. Designed for everyday use, they offer comfortable listening and a convenient wireless experience."
+  },
+  {
+    "id": 2,
+    "name": "Mechanical Keyboard",
+    "price": 5999,
+    "image": "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "category": "Computer Accessories",
+    "description": "Upgrade your typing experience with this mechanical keyboard. Its responsive keys and durable design make it suitable for gaming, studying, and everyday work."
+  },
+  {
+    "id": 3,
+    "name": "Wireless Mouse",
+    "price": 1899,
+    "image": "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=400&q=80",
+    "category": "Computer Accessories",
+    "description": "Work and browse comfortably with this wireless mouse. Its compact design and convenient wireless connectivity make it a practical choice for everyday computer use."
+  },
+  {
+    "id": 4,
+    "name": "Fast Charger",
+    "price": 2499,
+    "image": "https://images.unsplash.com/photo-1731616103600-3fe7ccdc5a59?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "category": "Mobile Accessories",
+    "description": "Keep your devices powered with this fast charger. Designed for convenient everyday charging, it offers a compact and easy-to-carry solution."
+  },
+  {
+    "id": 5,
+    "name": "Power Bank",
+    "price": 4499,
+    "image": "https://images.unsplash.com/photo-1594843665794-446ce915d840?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "category": "Mobile Accessories",
+    "description": "Stay connected while travelling with this portable power bank. Its convenient design makes it useful for charging your devices when a power outlet is unavailable."
+  },
+  {
+    "id": 6,
+    "name": "Laptop Stand",
+    "price": 2999,
+    "image": "https://images.unsplash.com/photo-1623251606108-512c7c4a3507?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "category": "Computer Accessories",
+    "description": "Improve your workspace with this laptop stand. Its practical design helps position your laptop at a more comfortable viewing height for studying and working."
+  },
+  {
+    "id": 7,
+    "name": "Gaming Headset",
+    "price": 4999,
+    "image": "https://images.unsplash.com/photo-1629429407756-4a7703614972?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    "category": "Gaming",
+    "description": "Enhance your gaming experience with this gaming headset. Enjoy immersive audio and convenient communication during gaming sessions."
+  },
+  {
+    "id": 8,
+    "name": "Bluetooth Speaker",
+    "price": 3299,
+    "image": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=400&q=80",
+    "category": "Audio",
+    "description": "Enjoy your favourite audio wherever you go with this Bluetooth speaker. Its portable design and wireless connectivity make it suitable for home and outdoor listening."
+  }
+]
