@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const path = require("path");
+const mongoose = require("mongoose");
 const shopRoutes = require("./routes/shop");
 
 const app = express();
@@ -12,4 +13,13 @@ app.use(express.static(path.join(__dirname, "public")));
 
 app.use("/", shopRoutes);
 
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+mongoose
+  .connect(process.env.MONGO_URI)
+  .then(() => {
+    console.log("Connected to MongoDB");
+    app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+  })
+  .catch((error) => {
+    console.error("Could not connect to MongoDB. Check MONGO_URI in .env:", error.message);
+    process.exit(1);
+  });
